@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unknown Banana Archive</title>
+
+<style>
+body {
+    background: #080d18;
+    color: #62ff9b;
+    font-family: "Courier New", monospace;
+    text-align: center;
+    padding: 25px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 50px auto;
+    border: 2px solid #62ff9b;
+    padding: 30px;
+    box-shadow: 0 0 20px #145c36;
+}
+
+h1 {
+    font-size: 32px;
+    text-shadow: 0 0 12px #62ff9b;
+}
+
+hr {
+    border: 1px solid #62ff9b;
+}
+
+p {
+    color: white;
+    line-height: 1.8;
+}
+
+button {
+    background: #62ff9b;
+    color: #080d18;
+    border: none;
+    padding: 14px 25px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: white;
+}
+
+.hidden {
+    display: none;
+}
+
+input {
+    padding: 12px;
+    background: #111827;
+    border: 1px solid #62ff9b;
+    color: white;
+    font-family: inherit;
+    margin-top: 15px;
+    width: 75%;
+}
+
+#message {
+    margin-top: 20px;
+    color: #62ff9b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>WELCOME TO THE INTERNET</h1>
+<h2>??? BANANA ARCHIVE ???</h2>
+
+<hr>
+
+<p>YOU FOUND SOMETHING YOU WEREN'T SUPPOSED TO.</p>
+
+<p>Somewhere in this website is a secret.</p>
+
+<p>LAST UPDATED: 01/01/1999</p>
+
+<button onclick="investigate()">INVESTIGATE</button>
+
+<div id="puzzle" class="hidden">
+
+<hr>
+
+<h3>ARCHIVE ENTRY #001</h3>
+
+<p>What is the name of the fruit this archive is hiding?</p>
+
+<input id="answer" placeholder="ENTER ANSWER">
+
+<br>
+
+<button onclick="checkAnswer()">SUBMIT</button>
+
+<div id="message"></div>
+
+</div>
+
+</div>
+
+<script>
+function investigate() {
+    document.getElementById("puzzle").style.display = "block";
+}
+
+function checkAnswer() {
+    const answer = document.getElementById("answer").value.trim().toLowerCase();
+
+    if (answer === "banana") {
+        document.getElementById("message").innerText =
+            "ACCESS GRANTED. BUT THIS IS ONLY THE BEGINNING...";
+    } else {
+        document.getElementById("message").innerText =
+            "ACCESS DENIED. TRY AGAIN.";
+    }
+}
+</script>
+
+</body>
+</html>
