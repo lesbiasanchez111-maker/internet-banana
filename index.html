@@ -4,71 +4,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unknown Banana Archive</title>
+<title>Unknown Archive</title>
 
 <style>
 body {
-    background: #080d18;
-    color: #62ff9b;
-    font-family: "Courier New", monospace;
+    background: #050505;
+    color: #aaa;
+    font-family: monospace;
     text-align: center;
-    padding: 25px;
+    padding: 50px 15px;
 }
 
 .container {
     max-width: 650px;
-    margin: 50px auto;
-    border: 2px solid #62ff9b;
-    padding: 30px;
-    box-shadow: 0 0 20px #145c36;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #333;
 }
 
 h1 {
-    font-size: 32px;
-    text-shadow: 0 0 12px #62ff9b;
+    color: #ddd;
+    letter-spacing: 5px;
 }
 
-hr {
-    border: 1px solid #62ff9b;
+img {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    display: block;
+    filter: grayscale(100%) brightness(65%);
 }
 
 p {
-    color: white;
-    line-height: 1.8;
-}
-
-button {
-    background: #62ff9b;
-    color: #080d18;
-    border: none;
-    padding: 14px 25px;
-    font-family: inherit;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 20px;
-}
-
-button:hover {
-    background: white;
-}
-
-.hidden {
-    display: none;
+    line-height: 2;
 }
 
 input {
-    padding: 12px;
-    background: #111827;
-    border: 1px solid #62ff9b;
+    background: #111;
+    border: 1px solid #555;
     color: white;
-    font-family: inherit;
-    margin-top: 15px;
-    width: 75%;
+    padding: 12px;
 }
 
-#message {
-    margin-top: 20px;
-    color: #62ff9b;
+button {
+    background: #222;
+    border: 1px solid #666;
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
 }
 </style>
 </head>
@@ -77,53 +60,35 @@ input {
 
 <div class="container">
 
-<h1>WELCOME TO THE INTERNET</h1>
-<h2>??? BANANA ARCHIVE ???</h2>
+<h1>UNKNOWN ARCHIVE</h1>
 
-<hr>
+<p>ARCHIVE ENTRY 001</p>
 
-<p>YOU FOUND SOMETHING YOU WEREN'T SUPPOSED TO.</p>
+<img
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+alt="Unknown computer archive"
+>
 
-<p>Somewhere in this website is a secret.</p>
+<p>Something is missing.</p>
+<p>Look beyond what you can see.</p>
 
-<p>LAST UPDATED: 01/01/1999</p>
-
-<button onclick="investigate()">INVESTIGATE</button>
-
-<div id="puzzle" class="hidden">
-
-<hr>
-
-<h3>ARCHIVE ENTRY #001</h3>
-
-<p>What is the name of the fruit this archive is hiding?</p>
-
-<input id="answer" placeholder="ENTER ANSWER">
-
-<br>
-
+<input id="answer" placeholder="Enter the answer">
 <button onclick="checkAnswer()">SUBMIT</button>
 
-<div id="message"></div>
-
-</div>
+<p id="message"></p>
 
 </div>
 
 <script>
-function investigate() {
-    document.getElementById("puzzle").style.display = "block";
-}
-
 function checkAnswer() {
     const answer = document.getElementById("answer").value.trim().toLowerCase();
 
-    if (answer === "banana") {
-        document.getElementById("message").innerText =
-            "ACCESS GRANTED. BUT THIS IS ONLY THE BEGINNING...";
+    if (answer === "beginning") {
+        document.getElementById("message").textContent =
+            "ACCESS GRANTED. LEVEL 02 UNLOCKED.";
     } else {
-        document.getElementById("message").innerText =
-            "ACCESS DENIED. TRY AGAIN.";
+        document.getElementById("message").textContent =
+            "ACCESS DENIED.";
     }
 }
 </script>
